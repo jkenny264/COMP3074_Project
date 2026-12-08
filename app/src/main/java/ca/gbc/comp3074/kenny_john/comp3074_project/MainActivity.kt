@@ -150,6 +150,10 @@ fun RestaurantApp(viewModel: RestaurantViewModel) {
                     restaurant = restaurant,
                     onEditRestaurantClick = {
                         navController.navigate("edit_restaurant_screen/$id")
+                    },
+                    onDeleteRestaurantClick = viewModel::deleteRestaurant,
+                    onBackClick = {
+                        navController.navigate("restaurants_screen")
                     }
                 )
             }
