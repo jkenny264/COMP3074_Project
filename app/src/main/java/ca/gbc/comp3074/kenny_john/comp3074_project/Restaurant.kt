@@ -1,6 +1,5 @@
 package ca.gbc.comp3074.kenny_john.comp3074_project
 
-import android.content.Context
 import androidx.room.Entity
 import androidx.room.PrimaryKey
 
@@ -10,7 +9,8 @@ data class Restaurant(
     val id: Int = 0,
     val name: String,
     val address: String,
-    val rating: String
+    val rating: String,
+    val tags: String
 //    val Phone: String,
 //    val Description: String,
 //    val tags: Array<String>

@@ -1,6 +1,5 @@
 package ca.gbc.comp3074.kenny_john.comp3074_project
 
-import android.util.Log
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -39,6 +38,7 @@ fun EditRestaurantScreen (modifier: Modifier, restaurant: Restaurant?,
             var name by rememberSaveable { mutableStateOf(restaurant.name) }
             var address by rememberSaveable { mutableStateOf(restaurant.address) }
             var rating by rememberSaveable { mutableStateOf(restaurant.rating) }
+            var tags by rememberSaveable { mutableStateOf(restaurant.tags) }
 
             OutlinedTextField(
                 modifier = Modifier.fillMaxWidth().padding(16.dp),
@@ -52,6 +52,13 @@ fun EditRestaurantScreen (modifier: Modifier, restaurant: Restaurant?,
                 value = address,
                 onValueChange = { address = it },
                 label = { Text("Address") }
+            )
+
+            OutlinedTextField(
+                modifier = Modifier.fillMaxWidth().padding(16.dp),
+                value = tags,
+                onValueChange = { tags = it },
+                label = { Text("Tags") }
             )
 
             OutlinedTextField(
@@ -70,7 +77,8 @@ fun EditRestaurantScreen (modifier: Modifier, restaurant: Restaurant?,
                         restaurant.copy(
                             name = name,
                             address = address,
-                            rating = rating
+                            rating = rating,
+                            tags = tags
                         )
                     )
                     navBack()

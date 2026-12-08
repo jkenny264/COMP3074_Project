@@ -13,15 +13,11 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 
 
@@ -29,13 +25,14 @@ import androidx.compose.ui.unit.dp
 
 @Composable
 fun CreateRestaurantScreen (modifier: Modifier,
-                            onAddRestaurantClick: (String, String, String) -> Unit,
+                            onAddRestaurantClick: (String, String, String, String) -> Unit,
                             navBack: () -> Unit
 ) {
 
     var name by rememberSaveable { mutableStateOf("") }
     var address by rememberSaveable { mutableStateOf("") }
     var rating by rememberSaveable { mutableStateOf("") }
+    var tags by  rememberSaveable { mutableStateOf("") }
 
     Column(modifier = modifier.fillMaxWidth()){
 
@@ -55,6 +52,13 @@ fun CreateRestaurantScreen (modifier: Modifier,
 
         OutlinedTextField(
             modifier = Modifier.fillMaxWidth().padding(16.dp),
+            value = tags,
+            onValueChange = { tags = it },
+            label = { Text("Tags") }
+        )
+
+        OutlinedTextField(
+            modifier = Modifier.fillMaxWidth().padding(16.dp),
             value = rating,
             onValueChange = { newRating -> rating = convertRating(newRating) },
             label = { Text("Rating") },
@@ -67,7 +71,8 @@ fun CreateRestaurantScreen (modifier: Modifier,
             onAddRestaurantClick(
                 name,
                 address,
-                rating
+                rating,
+                tags
             )
             navBack()
         },
