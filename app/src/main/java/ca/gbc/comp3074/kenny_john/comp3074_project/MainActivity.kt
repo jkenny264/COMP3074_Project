@@ -1,7 +1,6 @@
 package ca.gbc.comp3074.kenny_john.comp3074_project
 
 import android.os.Bundle
-import android.util.Log
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -126,9 +125,6 @@ fun RestaurantApp(viewModel: RestaurantViewModel) {
                     modifier = Modifier,
                     onRestaurantDetailsClick = { id ->
                         navController.navigate("restaurant_details/$id")
-                    },
-                    onRestaurantsSearchClick = {
-                        navController.navigate("restaurants_search_screen")
                     },
                     onCreateRestaurantScreenClick = {
                         navController.navigate("create_restaurant_screen")
