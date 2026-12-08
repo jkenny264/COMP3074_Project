@@ -9,13 +9,14 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
 @Composable
-fun RestaurantDetailsScreen (modifier: Modifier, restaurant: Restaurant?, onEditRestaurantClick: (Int) -> Unit) {
+fun RestaurantDetailsScreen (modifier: Modifier, restaurant: Restaurant?, onEditRestaurantClick: (Int) -> Unit, onDeleteRestaurantClick: (Restaurant) -> Unit, onBackClick: () -> Unit) {
 
     Column(modifier = modifier.fillMaxWidth()){
 
@@ -51,6 +52,32 @@ fun RestaurantDetailsScreen (modifier: Modifier, restaurant: Restaurant?, onEdit
 
                 Spacer(modifier = Modifier.size(ButtonDefaults.IconSpacing))
                 Text(text = "Edit Restaurant")
+
+            }
+
+            Button(
+                onClick = {
+                    onBackClick()
+                    onDeleteRestaurantClick(restaurant)
+                },
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = Color(0xFFCC3333),
+                    contentColor = Color.White
+                ),
+                modifier = modifier.fillMaxWidth().padding(16.dp)) {
+
+                Spacer(modifier = Modifier.size(ButtonDefaults.IconSpacing))
+                Text(text = "Delete Restaurant")
+
+            }
+
+            Button(
+                onClick = {
+                    onBackClick()
+                },
+                modifier = modifier.fillMaxWidth().padding(16.dp)) {
+                Spacer(modifier = Modifier.size(ButtonDefaults.IconSpacing))
+                Text(text = "Back")
 
             }
 
