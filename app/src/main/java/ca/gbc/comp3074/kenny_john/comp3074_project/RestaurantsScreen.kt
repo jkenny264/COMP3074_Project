@@ -52,6 +52,11 @@ fun RestaurantItem(restaurant: Restaurant, onRestaurantDetailsClick: (Int) -> Un
                 fontSize = 16.sp
             )
             Spacer(modifier = Modifier.height(5.dp))
+            Text(
+                text = restaurant.tags,
+                fontSize = 16.sp
+            )
+            Spacer(modifier = Modifier.height(5.dp))
             if (restaurant.rating != "") {
                 Text(
                     text = restaurant.rating + " stars",
@@ -117,7 +122,10 @@ fun RestaurantsScreen (
                 restaurants
             } else {
                 restaurants.filter {
-                    it.name.contains(searchQuery, ignoreCase = true) ||it.address.contains(searchQuery, ignoreCase = true) }
+                    it.name.contains(searchQuery, ignoreCase = true) ||
+                            it.address.contains(searchQuery, ignoreCase = true) ||
+                            it.tags.contains(searchQuery, ignoreCase = true)
+                }
             }
         }
     }

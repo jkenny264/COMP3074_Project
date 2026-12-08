@@ -35,6 +35,13 @@ fun RestaurantDetailsScreen (modifier: Modifier, restaurant: Restaurant?, onEdit
                 fontSize = 20.sp,
                 textAlign = TextAlign.Center
             )
+
+            Text(
+                modifier = Modifier.fillMaxWidth().padding(16.dp),
+                text = restaurant.tags,
+                fontSize = 20.sp,
+                textAlign = TextAlign.Center
+            )
             if (restaurant.rating != "") {
                 Text(
                     modifier = Modifier.fillMaxWidth().padding(16.dp),
